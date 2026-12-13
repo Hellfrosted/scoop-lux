@@ -1,0 +1,68 @@
+name: Update Lux manifest
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read latest Lux release
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$(curl --fail --silent --show-error \
+            -H 'Accept: application/vnd.github+json' \
+            https://api.github.com/repos/lumen-oss/lux/releases/latest)"
+          version="$(jq --exit-status --raw-output '.tag_name | ltrimstr("v")' <<<"$release")"
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]
+
+          asset_name="lx_${version}_x64_en-US.msi"
+          asset="$(jq --exit-status --compact-output --arg name "$asset_name" \
+            '.assets[] | select(.name == $name)' <<<"$release")"
+          url="$(jq --exit-status --raw-output '.browser_download_url' <<<"$asset")"
+          hash="$(jq --exit-status --raw-output \
+            '.digest | select(startswith("sha256:")) | sub("^sha256:"; "")' <<<"$asset")"
+          [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$url" == https://github.com/lumen-oss/lux/releases/download/* ]]
+
+          {
+            echo "version=$version"
+            echo "url=$url"
+            echo "hash=$hash"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Update manifest
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          URL: ${{ steps.release.outputs.url }}
+          HASH: ${{ steps.release.outputs.hash }}
+        run: |
+          set -euo pipefail
+          jq --arg version "$VERSION" --arg url "$URL" --arg hash "$HASH" \
+            '.version = $version | .url = $url | .hash = $hash' \
+            bucket/lux-cli.json > bucket/lux-cli.json.tmp
+          mv bucket/lux-cli.json.tmp bucket/lux-cli.json
+
+      - name: Commit manifest update
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- bucket/lux-cli.json; then
+            echo "Lux manifest is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/lux-cli.json
+          git commit -m "lux-cli: update to $VERSION"
+          git push
