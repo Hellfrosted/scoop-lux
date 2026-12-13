@@ -1,18 +1,18 @@
 {
-    "version": "0.55.6",
-    "description": "A package manager for Lua and Luau",
-    "homepage": "https://lux.lumen-labs.org/",
-    "license": "LGPL-3.0",
-    "url": "https://github.com/lumen-oss/lux/releases/download/v0.55.6/lx_0.55.6_x64_en-US.msi",
-    "hash": "5d54f36e4f2918a60e8175ec608f61000698c98a06f819a5eb88f53dafa0723f",
-    "extract_dir": "PFiles/lux-cli",
-    "bin": "lx.exe",
-    "checkver": {
-        "url": "https://api.github.com/repos/lumen-oss/lux/releases/latest",
-        "jsonpath": "$.tag_name",
-        "regex": "v([\\d.]+)"
-    },
-    "autoupdate": {
-        "url": "https://github.com/lumen-oss/lux/releases/download/v$version/lx_$version_x64_en-US.msi"
-    }
+  "version": "0.55.6",
+  "description": "A package manager for Lua and Luau",
+  "homepage": "https://lux.lumen-labs.org/",
+  "license": "LGPL-3.0",
+  "url": "https://github.com/lumen-oss/lux/releases/download/v0.55.6/lx_0.55.6_x64_en-US.msi",
+  "hash": "5d54f36e4f2918a60e8175ec608f61000698c98a06f819a5eb88f53dafa0723f",
+  "extract_dir": "PFiles/lux-cli",
+  "bin": "lx.exe",
+  "checkver": {
+    "url": "https://api.github.com/repos/lumen-oss/lux/releases/latest",
+    "jsonpath": "$.tag_name",
+    "regex": "v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/lumen-oss/lux/releases/download/v$version/lx_$version_x64_en-US.msi"
+  }
 }
