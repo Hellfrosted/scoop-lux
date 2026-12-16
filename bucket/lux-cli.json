@@ -1,10 +1,10 @@
 {
-  "version": "0.55.8",
+  "version": "0.55.10",
   "description": "A package manager for Lua and Luau",
   "homepage": "https://lux.lumen-labs.org/",
   "license": "LGPL-3.0",
-  "url": "https://github.com/lumen-oss/lux/releases/download/v0.55.8/lx_0.55.8_x64_en-US.msi",
-  "hash": "8004403a31ab79720742fd1929e38dcd8bbb283b976208b62b33d876f0e150cb",
+  "url": "https://github.com/lumen-oss/lux/releases/download/v0.55.10/lx_0.55.10_x64_en-US.msi",
+  "hash": "f4cada73a27e34dead3375cadc7e33e2e1d345f412f77cd3c133907eaae2b78a",
   "extract_dir": "PFiles/lux-cli",
   "bin": "lx.exe",
   "checkver": {
